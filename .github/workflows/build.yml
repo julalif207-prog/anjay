@@ -25,7 +25,7 @@ jobs:
       - name: Generate Gradle Wrapper if missing
         run: |
           if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version 8.7.3 --distribution-type bin
+            gradle wrapper
           fi
           chmod +x gradlew
 
@@ -37,4 +37,3 @@ jobs:
         with:
           name: ellXzayon-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
-          

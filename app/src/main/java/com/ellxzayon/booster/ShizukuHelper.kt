@@ -193,11 +193,15 @@ object ShizukuHelper {
             val endX = (safeStartX + sideShiftX).coerceAtLeast(20)
             val upMs = (80 - (clampedAccel * 0.8f)).toInt().coerceIn(55, 90)
             val turnMs = (50 - (clampedAccel * 0.6f)).toInt().coerceIn(35, 60)
-            "input swipe $safeStartX$safeStartY $safeStartX$topY $upMs && input swipe$safeStartX $topY$endX $topY$turnMs"
+            "input swipe $safeStartX $safeStartY $safeStartX $topY $upMs && input swipe $safeStartX $topY $endX $topY $turnMs"
         } else {
             val midY = ((safeStartY + topY) / 2).coerceAtLeast(50)
             val midX = (safeStartX + (sideShiftX * 0.45f).toInt()).coerceAtLeast(20)
             val endX = (safeStartX + sideShiftX).coerceAtLeast(20)
             val seg1Ms = (65 - (clampedAccel * 0.8f)).toInt().coerceIn(45, 70)
-            val seg2Ms = (75 - (clampedAccel * 0
-                                
+            val seg2Ms = (75 - (clampedAccel * 0.8f)).toInt().coerceIn(50, 80)
+            "input swipe $safeStartX $safeStartY $midX $midY $seg1Ms && input swipe $midX $midY $endX $topY $seg2Ms"
+        }
+        return runShellCommand(cmd)
+    }
+}

@@ -1,0 +1,2 @@
+-keep class com.ellxzayon.booster.** { *; }
+-keep class rikka.shizuku.** { *; }
